@@ -1,0 +1,32 @@
+# Virtual Mouse Controller - Requirements
+# Python 3.10 recommended (mediapipe 0.10.30+ only supports Python 3.10-3.12)
+# NOTE: mediapipe 0.10.30+ uses the new Tasks API — mp.solutions is no longer available
+
+# Core computer vision and hand tracking
+mediapipe>=0.10.30
+
+# On first run, VMSE.py will auto-download the hand landmark model (~8MB):
+# hand_landmarker.task from storage.googleapis.com/mediapipe-models
+
+# Webcam capture & frame rendering
+opencv-python>=4.8.0
+
+# Mouse movement & click simulation
+pyautogui>=0.9.54
+
+# Numerical operations
+numpy>=1.24.0
+
+# --- Platform-specific notes ---
+# On Linux, pyautogui requires additional system packages:
+#   sudo apt-get install python3-tk python3-dev scrot
+#   sudo apt-get install python3-xlib  (for X11 support)
+#
+# On macOS, you may need to grant Accessibility permissions to Terminal/IDE
+#   System Preferences → Security & Privacy → Accessibility
+#
+# On Windows, no additional system packages are required
+
+# --- Installation ---
+# python -m pip install -r requirements.txt
+# (use "python -m pip" instead of "pip" directly to avoid launcher path errors)
